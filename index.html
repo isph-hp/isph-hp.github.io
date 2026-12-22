@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ISPH House Point</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f5fa;color:#262262;font-family:'Segoe UI',Tahoma,Arial,sans-serif;text-align:center}
+  .card{background:#fff;border-radius:18px;padding:32px 26px;max-width:420px;margin:16px;box-shadow:0 10px 30px rgba(38,34,98,.08)}
+  .strip{display:flex;height:5px;border-radius:5px;overflow:hidden;margin:0 0 20px}
+  .strip i{flex:1}.strip i:nth-child(1){background:#f0b040}.strip i:nth-child(2){background:#904090}.strip i:nth-child(3){background:#80c040}.strip i:nth-child(4){background:#b01020}
+  h1{font-size:1.4rem;letter-spacing:.12em;margin:0 0 10px}
+  p{color:#5a5f7a;margin:8px 0}
+  a{color:#262262;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="strip"><i></i><i></i><i></i><i></i></div>
+  <h1>HOUSE POINT</h1>
+  <p id="msg">Opening House Point&hellip;</p>
+  <noscript><p>Please turn on JavaScript, or use the House Point station.</p></noscript>
+</div>
+<script>
+  // Forwards isph-hp.github.io/?t=CODE to the ISPH House Point student web app, keeping the token code.
+  // TARGET is the student web app link (Apps Script deployment). Empty = not open yet.
+  var TARGET = '';
+  var OPEN_NOTE = 'House Point self-scan opens on Monday 4 January 2027. Until then, please use the House Point station.';
+
+  var t = new URLSearchParams(location.search).get('t') || '';
+  t = t.replace(/[^A-Za-z0-9\-]/g, '').slice(0, 20);
+  if (TARGET) {
+    location.replace(TARGET + '?view=me' + (t ? '&t=' + encodeURIComponent(t) : ''));
+  } else {
+    document.getElementById('msg').textContent = OPEN_NOTE;
+  }
+</script>
+</body>
+</html>
